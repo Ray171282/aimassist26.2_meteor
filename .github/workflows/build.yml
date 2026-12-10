@@ -1,0 +1,22 @@
+name: Build mod
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Unzip source
+        run: unzip -q ./*.zip
+      - name: Build
+        working-directory: fork
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aim-mod-jar
+          path: fork/build/libs/*.jar
